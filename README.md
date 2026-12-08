@@ -4,7 +4,7 @@
 
 # Nitrox
 
-**A better new tab for your bookmarks — customizable glass groups and a clean workspace.**
+**A better new tab for your bookmarks. Customizable glass groups and a clean workspace.**
 
 [Website](https://nitroxext.lovable.app) · [Report a bug](../../issues/new?template=bug_report.md) · [Request a feature](../../issues/new?template=feature_request.md)
 
