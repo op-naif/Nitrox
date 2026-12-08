@@ -1,0 +1,152 @@
+/* ============================================================
+   Nitrox UI kit — custom dropdowns + color picker.
+   Used by both the new-tab page and the save popup, so every
+   token has a fallback and the look follows whichever page
+   it is loaded into.
+============================================================ */
+:root{
+  --nx-pop-bg:rgba(20,22,30,.90);
+  --nx-pop-border:rgba(255,255,255,.14);
+  --nx-pop-shadow:0 24px 60px -18px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.07) inset;
+}
+[data-theme="light"]{
+  --nx-pop-bg:rgba(252,253,255,.93);
+  --nx-pop-border:rgba(255,255,255,.95);
+  --nx-pop-shadow:0 24px 60px -18px rgba(50,60,100,.4), 0 0 0 1px rgba(40,50,90,.08);
+}
+
+/* ---------- shared popover shell ---------- */
+.nx-pop{
+  position:fixed;z-index:700;
+  background:var(--nx-pop-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid var(--nx-pop-border);
+  box-shadow:var(--nx-pop-shadow);
+  border-radius:14px;
+  color:var(--text-primary,#EDEFF6);
+  font-family:var(--font-body,system-ui,sans-serif);
+  animation:nxPopIn .16s cubic-bezier(.2,1.1,.35,1);
+  transform-origin:var(--nx-origin,top left);
+}
+@keyframes nxPopIn{from{opacity:0;transform:translateY(-4px) scale(.97);}to{opacity:1;transform:none;}}
+.nx-pop.flip{--nx-origin:bottom left;}
+@media (prefers-reduced-motion:reduce){.nx-pop{animation:none;}}
+
+/* ---------- select ---------- */
+.nx-select{position:relative;width:100%;}
+.nx-select > select{display:none !important;}
+.nx-select-btn{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:11px 13px;border-radius:11px;text-align:left;cursor:pointer;
+  background:var(--input-bg,rgba(255,255,255,.05));
+  border:1px solid var(--glass-border,rgba(255,255,255,.10));
+  color:var(--text-primary,#EDEFF6);font-size:14px;line-height:1.25;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.nx-select-btn:hover{border-color:var(--glass-border-strong,rgba(255,255,255,.2));}
+.nx-select.open .nx-select-btn,
+.nx-select-btn:focus-visible{
+  border-color:var(--accent,#E7E9EE);outline:none;
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--accent,#E7E9EE) 12%, transparent);
+}
+.nx-select-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nx-select-sub{font-size:11.5px;color:var(--text-faint,#868EA3);margin-left:6px;}
+.nx-select-chev{width:14px;height:14px;flex-shrink:0;color:var(--text-muted,#868EA3);transition:transform .2s cubic-bezier(.22,.9,.32,1);}
+.nx-select-chev svg{width:100%;height:100%;display:block;}
+.nx-select.open .nx-select-chev{transform:rotate(180deg);color:var(--text-primary,#EDEFF6);}
+.nx-select-sw{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.25);}
+
+.nx-list{
+  padding:5px;max-height:272px;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.nx-opt{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:9px 10px;border:none;border-radius:9px;background:transparent;
+  color:var(--text-primary,#EDEFF6);font-size:13.5px;text-align:left;cursor:pointer;
+  transition:background .1s ease;
+}
+.nx-opt.hl,.nx-opt:hover{background:var(--glass-bg-strong,rgba(255,255,255,.08));}
+.nx-opt.sel{font-weight:600;}
+.nx-opt-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nx-opt-sub{font-size:11px;color:var(--text-faint,#868EA3);}
+.nx-opt-check{width:14px;height:14px;flex-shrink:0;color:var(--accent,#E7E9EE);opacity:0;}
+.nx-opt.sel .nx-opt-check{opacity:1;}
+.nx-opt-check svg{width:100%;height:100%;display:block;}
+.nx-opt:disabled{opacity:.4;cursor:default;}
+.nx-group{
+  padding:9px 10px 4px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--text-faint,#868EA3);
+}
+.nx-group:not(:first-child){margin-top:4px;border-top:1px solid var(--glass-border,rgba(255,255,255,.1));padding-top:10px;}
+
+/* ---------- color button ---------- */
+.nx-color-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 12px 6px 6px;border-radius:11px;cursor:pointer;
+  background:var(--input-bg,rgba(255,255,255,.05));
+  border:1px solid var(--glass-border,rgba(255,255,255,.10));
+  color:var(--text-primary,#EDEFF6);font-size:12.5px;font-family:var(--font-mono,ui-monospace,monospace);
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+.nx-color-btn:hover{border-color:var(--glass-border-strong,rgba(255,255,255,.2));}
+.nx-color-btn.open,.nx-color-btn:focus-visible{border-color:var(--accent,#E7E9EE);outline:none;box-shadow:0 0 0 4px color-mix(in srgb, var(--accent,#E7E9EE) 12%, transparent);}
+.nx-color-sw{
+  width:26px;height:26px;border-radius:8px;flex-shrink:0;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  background-image:linear-gradient(45deg,#8883 25%,transparent 25%,transparent 75%,#8883 75%),linear-gradient(45deg,#8883 25%,transparent 25%,transparent 75%,#8883 75%);
+  background-size:8px 8px;background-position:0 0,4px 4px;
+}
+.nx-color-sw::after{content:"";position:absolute;inset:0;background:var(--nx-c,transparent);}
+.nx-color-sw.none::after{background:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.55) 47%,rgba(255,255,255,.55) 53%,transparent 54%),var(--glass-bg-strong,rgba(255,255,255,.08));}
+.nx-color-txt{letter-spacing:.3px;text-transform:uppercase;}
+.nx-color-txt.plain{font-family:var(--font-body,system-ui,sans-serif);text-transform:none;letter-spacing:0;}
+
+/* ---------- color picker popover ---------- */
+.nx-cp{width:252px;padding:12px;display:flex;flex-direction:column;gap:11px;}
+.nx-cp-sv{
+  position:relative;height:150px;border-radius:10px;cursor:crosshair;touch-action:none;
+  background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(var(--h,0),100%,50%));
+  box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;
+}
+.nx-cp-thumb{
+  position:absolute;width:16px;height:16px;border-radius:50%;margin:-8px 0 0 -8px;pointer-events:none;
+  border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.5);
+  background:var(--nx-c,transparent);
+}
+.nx-cp-hue{
+  position:relative;height:12px;border-radius:99px;cursor:pointer;touch-action:none;
+  background:linear-gradient(to right,#f00 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;
+}
+.nx-cp-hue .nx-cp-thumb{top:50%;}
+.nx-cp-row{display:flex;align-items:center;gap:8px;}
+.nx-cp-prev{width:34px;height:34px;border-radius:10px;flex-shrink:0;border:1px solid rgba(255,255,255,.22);background:var(--nx-c,transparent);}
+.nx-cp-hex{
+  flex:1;min-width:0;padding:8px 10px;border-radius:10px;
+  background:var(--input-bg,rgba(255,255,255,.05));border:1px solid var(--glass-border,rgba(255,255,255,.1));
+  color:var(--text-primary,#EDEFF6);font-family:var(--font-mono,ui-monospace,monospace);font-size:13px;
+  text-transform:uppercase;outline:none;
+}
+.nx-cp-hex:focus{border-color:var(--accent,#E7E9EE);}
+.nx-cp-hex.bad{border-color:var(--danger,#FF7A7A);}
+.nx-cp-eye{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:var(--input-bg,rgba(255,255,255,.05));border:1px solid var(--glass-border,rgba(255,255,255,.1));color:var(--text-secondary,#B7BDCC);
+}
+.nx-cp-eye:hover{color:var(--text-primary,#fff);border-color:var(--glass-border-strong,rgba(255,255,255,.2));}
+.nx-cp-eye svg{width:16px;height:16px;}
+.nx-cp-sec{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint,#868EA3);margin:0 0 -4px;}
+.nx-cp-swatches{display:flex;flex-wrap:wrap;gap:6px;}
+.nx-cp-swatch{
+  width:22px;height:22px;border-radius:7px;cursor:pointer;padding:0;
+  border:1px solid rgba(255,255,255,.2);background:var(--nx-c);
+  transition:transform .14s cubic-bezier(.2,1.25,.35,1);
+}
+.nx-cp-swatch:hover{transform:scale(1.15);}
+.nx-cp-swatch.sel{box-shadow:0 0 0 2px var(--nx-pop-bg),0 0 0 3.5px var(--text-primary,#fff);}
+.nx-cp-none{
+  padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;
+  background:transparent;border:1px dashed var(--glass-border-strong,rgba(255,255,255,.2));color:var(--text-secondary,#B7BDCC);
+}
+.nx-cp-none:hover{color:var(--text-primary,#fff);border-color:var(--accent,#E7E9EE);}

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Nitrox",
+  "version": "1.2.0",
+  "description": "Nitrox - A better new tab for your bookmarks, with customizable glass groups and a clean workspace.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Save page to Nitrox"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "unlimitedStorage"
+  ],
+  "offline_enabled": true,
+  "background": {
+    "service_worker": "background.js"
+  }
+}
